@@ -2395,9 +2395,9 @@ class ProfessionalAutoDJ {
           description: 'Gentle next track introduction',
           actions: [
             { track: 'B', stem: 'drums', volume: 0.15, curve: 'ease-in' },
-            { track: 'B', stem: 'bass', volume: 0.0 }, // No bass yet
-            { track: 'B', stem: 'other', volume: 0.0 }, // No other yet
-            { track: 'B', stem: 'vocals', volume: 0.0 }  // No vocals yet
+            { track: 'B', stem: 'bass', volume: 0.0, curve: 'linear' }, // No bass yet
+            { track: 'B', stem: 'other', volume: 0.0, curve: 'linear' }, // No other yet
+            { track: 'B', stem: 'vocals', volume: 0.0, curve: 'linear' }  // No vocals yet
           ]
         },
         
@@ -2458,8 +2458,8 @@ class ProfessionalAutoDJ {
           time: 0,
           description: 'High-frequency elements only',
           actions: [
-            { track: 'B', stem: 'drums', volume: 0.3, filter: 'highpass', cutoff: 2000 },
-            { track: 'B', stem: 'other', volume: 0.2, filter: 'highpass', cutoff: 3000 }
+            { track: 'B', stem: 'drums', volume: 0.3, filter: { type: 'highpass', cutoff: 2000 } },
+            { track: 'B', stem: 'other', volume: 0.2, filter: { type: 'highpass', cutoff: 3000 } }
           ]
         },
         
@@ -2468,9 +2468,9 @@ class ProfessionalAutoDJ {
           time: 2500,
           description: 'Mid-frequency elements',
           actions: [
-            { track: 'A', stem: 'other', volume: 0.4, filter: 'lowpass', cutoff: 2000 },
-            { track: 'B', stem: 'other', volume: 0.5, filter: 'bandpass', low: 500, high: 3000 },
-            { track: 'B', stem: 'drums', volume: 0.6, filter: 'none' }
+            { track: 'A', stem: 'other', volume: 0.4, filter: { type: 'lowpass', cutoff: 2000 } },
+            { track: 'B', stem: 'other', volume: 0.5, filter: { type: 'bandpass', low: 500, high: 3000 } },
+            { track: 'B', stem: 'drums', volume: 0.6, filter: { type: 'none' } }
           ]
         },
         
@@ -2479,8 +2479,8 @@ class ProfessionalAutoDJ {
           time: 5000,
           description: 'Low-frequency elements',
           actions: [
-            { track: 'A', stem: 'bass', volume: 0.3, filter: 'lowpass', cutoff: 800 },
-            { track: 'B', stem: 'bass', volume: 0.7, filter: 'lowpass', cutoff: 800 }
+            { track: 'A', stem: 'bass', volume: 0.3, filter: { type: 'lowpass', cutoff: 800 } },
+            { track: 'B', stem: 'bass', volume: 0.7, filter: { type: 'lowpass', cutoff: 800 } }
           ]
         },
         
@@ -2489,8 +2489,8 @@ class ProfessionalAutoDJ {
           time: 7500,
           description: 'Full spectrum handover',
           actions: [
-            { track: 'A', stem: 'all', volume: 0.0, filter: 'none' },
-            { track: 'B', stem: 'all', volume: 1.0, filter: 'none' }
+            { track: 'A', stem: 'all', volume: 0.0, filter: { type: 'none' } },
+            { track: 'B', stem: 'all', volume: 1.0, filter: { type: 'none' } }
           ]
         }
       ]
